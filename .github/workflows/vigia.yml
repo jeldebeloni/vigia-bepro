@@ -1,7 +1,8 @@
 name: Vigia
 
-# Rodada curta (16/11/2026): confere os 8 pontos uma vez e termina (~1 min).
-# Quem acorda o Vigia a cada 15 min é o pg_cron do banco do Manychato, pelo despertador da Vercel
+# Rodada curta (16/11/2026): confere os 11 pontos uma vez e termina (~1 min).
+# Quem acorda o Vigia a cada 5 min (desde 11/12/2026) é o pg_cron do banco "Jelde: marketing e
+# automações" (ex-Manychato, tarefa vigia-bepro), pelo despertador da Vercel
 # (processos-br, /api/disparar/vigia). O agendador do GitHub atrasa e pula disparos
 # (09 a 16/11: só 26 de 168), por isso o horário abaixo fica só de reserva.
 on:
@@ -57,3 +58,5 @@ jobs:
           VERCEL_TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
           MANYCHATO_ALERTS_SECRET: ${{ secrets.MANYCHATO_ALERTS_SECRET }}
           COMPRAS_ALERTAS_SECRET: ${{ secrets.COMPRAS_ALERTAS_SECRET }}
+          CROMATICO_WEBHOOK_URL: ${{ secrets.CROMATICO_WEBHOOK_URL }}
+          CROMATICO_WEBHOOK_TOKEN: ${{ secrets.CROMATICO_WEBHOOK_TOKEN }}

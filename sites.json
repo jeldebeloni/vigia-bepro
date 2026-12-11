@@ -25,18 +25,41 @@
   {
     "id": "termos",
     "nome": "BeloniStore Termos",
-    "url": "https://belonistore-termos.vercel.app/login",
+    "url": "https://termos.belonistore.com.br/login",
     "contem": "BeloniStore Termos",
     "fornecedor": "vercel",
     "vercel": "belonistore-termos"
   },
   {
+    "id": "loja-fisica",
+    "nome": "Site da loja física (loja.belonistore.com.br)",
+    "url": "https://loja.belonistore.com.br/",
+    "contem": "| BeloniStore</title>",
+    "fornecedor": "vercel"
+  },
+  {
     "id": "seminovos",
     "nome": "BeloniStore Seminovos",
-    "url": "https://belonistore-seminovos.vercel.app/login",
-    "contem": "BeloniStore Seminovos",
+    "url": "https://loja.belonistore.com.br/login",
+    "contem": "<title>BeloniStore Seminovos</title>",
     "fornecedor": "vercel",
     "vercel": "belonistore-seminovos"
+  },
+  {
+    "id": "atendimento",
+    "nome": "BeloniStore Atendimento",
+    "url": "https://atendimento.belonistore.com.br/",
+    "contem": "<title>Atendimento BeloniStore</title>",
+    "fornecedor": "vercel",
+    "vercel": "belonistore-atendimento"
+  },
+  {
+    "id": "compras",
+    "nome": "BeloniStore Compras",
+    "url": "https://compras.belonistore.com.br/",
+    "contem": "BeloniStore Compras</title>",
+    "fornecedor": "vercel",
+    "vercel": "belonistore-compras"
   },
   {
     "id": "catalogo",
@@ -50,7 +73,7 @@
   },
   {
     "id": "banco",
-    "nome": "Banco do site, Termos e Seminovos (Supabase)",
+    "nome": "Banco BeloniStore: loja física e empresas (Supabase)",
     "url": "https://aoaunkintfeoqycntneu.supabase.co/auth/v1/health",
     "status": [
       200,
@@ -60,7 +83,7 @@
   },
   {
     "id": "banco-manychato",
-    "nome": "Banco do Manychato (Supabase)",
+    "nome": "Banco Jelde: marketing e automações (Supabase)",
     "url": "https://iqhobzrffdmkmogywzbh.supabase.co/auth/v1/health",
     "status": [
       200,

@@ -1,7 +1,7 @@
-// Vigia BePro: confere se cada plataforma está no ar e avisa por e-mail
-// quando alguma cai ou volta. Roda no GitHub Actions a cada 15 minutos.
+// Vigia BePro: confere se cada plataforma está no ar e avisa por e-mail e no webhook do Cromático
+// quando alguma cai ou volta. Roda no GitHub Actions a cada 5 minutos (desde 11/12/2026).
 import { readFile, writeFile } from 'node:fs/promises';
-import { enviarAviso, canaisConfigurados } from './avisos.mjs';
+import { enviarAviso, canaisConfigurados, enviarCromatico, montarCorpoCromatico } from './avisos.mjs';
 import { avaliarBackupMac, URL_BATIMENTO } from './backup-mac.mjs';
 
 const SITES = JSON.parse(await readFile(new URL('./sites.json', import.meta.url), 'utf8'));
@@ -62,6 +62,13 @@ for (const [site, r] of resultados) {
 }
 
 const mensagens = [];
+
+// Webhook do Cromático (11/12/2026): só queda, volta e "continua fora"; os outros avisos ficam no e-mail.
+const itensCromatico = [
+  ...caiu.map((c) => ({ nome: c.site.nome, url: c.site.url, status: 'caiu', erro: c.motivo, desde: agora })),
+  ...continuaFora.map((c) => ({ nome: c.site.nome, url: c.site.url, status: 'continua fora', erro: c.motivo, desde: c.desde })),
+  ...voltou.map((v) => ({ nome: v.site.nome, url: v.site.url, status: 'voltou', desde: agora - v.duracao })),
+];
 
 if (caiu.length) {
   const diagnosticos = await Promise.all(caiu.map((c) => diagnosticar(c.site)));
@@ -165,23 +172,29 @@ try {
 }
 
 // 4) Envia (inclusive avisos que falharam antes) e guarda o estado.
-const fila = [...estado.pendentes, ...mensagens.map((m) => ({ m, tentativas: 0 }))];
+//    Cada item tem o seu canal ('email' ou 'cromatico'): se um falhar, só ele é tentado de novo.
+const novos = mensagens.map((m) => ({ canal: 'email', m, tentativas: 0 }));
+if (itensCromatico.length) {
+  novos.push({ canal: 'cromatico', corpo: montarCorpoCromatico(itensCromatico, agora), tentativas: 0 });
+}
+const fila = [...estado.pendentes.map((p) => ({ canal: 'email', ...p })), ...novos];
 estado.pendentes = [];
 let falhou = false;
-const configurado = env.SIMULAR === '1' || canaisConfigurados(env).length > 0;
-if (!configurado) {
-  // Durante a montagem: sem canal de aviso, só a queda real vira e-mail do GitHub.
-  for (const item of fila) console.warn('Nenhum canal de aviso configurado. Não enviado:', item.m.join(' — '));
-  falhou = caiu.length > 0;
-  fila.length = 0;
-}
+const emailConfigurado = env.SIMULAR === '1' || canaisConfigurados(env).length > 0;
+const texto = (item) => (item.canal === 'cromatico' ? `[Cromático] ${item.corpo.mensagem}` : item.m.join(' — '));
 for (const item of fila) {
+  if (item.canal === 'email' && !emailConfigurado) {
+    console.warn('E-mail não configurado. Não enviado:', texto(item));
+    falhou = true;
+    continue;
+  }
   try {
-    await enviarAviso(item.m);
-    console.log('Enviado:', item.m.join(' — '));
+    if (item.canal === 'cromatico') await enviarCromatico(item.corpo);
+    else await enviarAviso(item.m);
+    console.log('Enviado:', texto(item));
   } catch (e) {
     item.tentativas += 1;
-    console.error(`Falha ao enviar (tentativa ${item.tentativas}):`, e.message, '—', item.m.join(' — '));
+    console.error(`Falha ao enviar (tentativa ${item.tentativas}):`, e.message, '—', texto(item));
     if (item.tentativas < MAX_TENTATIVAS_ENVIO) estado.pendentes.push(item);
     falhou = true;
   }

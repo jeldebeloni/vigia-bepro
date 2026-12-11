@@ -38,3 +38,53 @@ with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s:
   });
   if (r.status !== 0) throw new Error(`E-mail não saiu: ${(r.stderr || r.error?.message || '').trim().split('\n').pop()}`);
 }
+
+// ---------------------------------------------------------------------------
+// Webhook do Cromático (11/12/2026, pedido claude-vigia-quedas-2026-12-11):
+// avisos de queda, volta e "continua fora" também vão para o Cromático, que avisa o Jelde.
+// URL e chave ficam no cofre do GitHub (CROMATICO_WEBHOOK_URL e CROMATICO_WEBHOOK_TOKEN).
+
+export function dataHora(ms) {
+  const f = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+  });
+  return `${f.format(ms)} (horário de Brasília)`;
+}
+
+// itens: [{ nome, url, status: 'caiu' | 'voltou' | 'continua fora', erro?, desde }]
+export function montarCorpoCromatico(itens, agora) {
+  const linhas = itens.map((i) =>
+    [
+      i.nome,
+      `url: ${i.url}`,
+      `status: ${i.status}`,
+      i.erro ? `erro: ${i.erro}` : null,
+      i.status === 'voltou'
+        ? `ficou fora desde ${dataHora(i.desde)}, voltou em ${dataHora(agora)}`
+        : `fora desde ${dataHora(i.desde)}`,
+    ].filter(Boolean).join(' | '),
+  );
+  return {
+    tipo: 'queda',
+    id: `vigia-${new Date(agora).toISOString()}`,
+    mensagem: `Vigia BePro (${itens.length} ${itens.length === 1 ? 'alvo' : 'alvos'}):\n${linhas.join('\n')}`,
+  };
+}
+
+export async function enviarCromatico(corpo, env = process.env) {
+  if (env.SIMULAR === '1') {
+    console.log('[simulação Cromático]', JSON.stringify(corpo));
+    return;
+  }
+  const url = env.CROMATICO_WEBHOOK_URL?.trim();
+  const token = env.CROMATICO_WEBHOOK_TOKEN?.trim();
+  if (!url || !token) throw new Error('CROMATICO_WEBHOOK_URL ou CROMATICO_WEBHOOK_TOKEN faltam no cofre do GitHub');
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(corpo),
+    signal: AbortSignal.timeout(30_000),
+  });
+  await r.body?.cancel();
+  if (!r.ok) throw new Error(`Webhook do Cromático respondeu ${r.status}`);
+}

@@ -1,5 +1,6 @@
 // Manda o aviso por e-mail (Gmail com senha de app) para jelde@timebeloni.com.
-// Decisão do Jelde (20/10/2026): só e-mail; WhatsApp e Telegram desligados.
+// Decisão do Jelde (20/10/2026): e-mail; WhatsApp e Telegram desligados.
+// Desde 11/12/2026 as quedas também vão ao webhook do Cromático (fim deste arquivo).
 import { spawnSync } from 'node:child_process';
 
 const DESTINO = 'jelde@timebeloni.com';

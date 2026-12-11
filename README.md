@@ -13,7 +13,7 @@ Religado em 11/12/2026 a pedido do Cromático (pedido `claude-vigia-quedas-2026-
 - **Avisa só o que mudou:** quando cai, quando volta e um lembrete a cada 3 h se continuar fora.
 - **Sem e-mail diário** (24/11/2026): só manda e-mail quando algo cai, volta ou continua fora. Se o vigia parar, o GitHub manda o e-mail de erro.
 - **Backup do Mac (19/11/2026):** lê o `backup-mac.json` do ramo `batimento-mac`, que o Mac grava a cada 12 h (só horários e estados). Se passar de 48 h sem sinal ou sem cópia completa do cofre, avisa; lembra a cada 24 h e avisa quando volta. Código em `backup-mac.mjs`, teste em `backup-mac.test.mjs` (`node --test`).
-- **Só e-mail (20/10/2026):** sai do Gmail jeldepessoal@gmail.com para jelde@timebeloni.com. Se o e-mail falhar, a rodada falha e o GitHub manda o e-mail de erro dele.
+- **E-mail (20/10/2026) + webhook do Cromático (11/12/2026):** o e-mail sai do Gmail jeldepessoal@gmail.com para jelde@timebeloni.com. Se o e-mail falhar, a rodada falha e o GitHub manda o e-mail de erro dele.
 
 ## Botão de voltar versão
 

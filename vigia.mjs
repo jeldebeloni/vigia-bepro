@@ -184,7 +184,10 @@ const emailConfigurado = env.SIMULAR === '1' || canaisConfigurados(env).length >
 const texto = (item) => (item.canal === 'cromatico' ? `[Cromático] ${item.corpo.mensagem}` : item.m.join(' — '));
 for (const item of fila) {
   if (item.canal === 'email' && !emailConfigurado) {
+    // Sem o Gmail no cofre: guarda para tentar de novo (até 3 vezes), como uma falha de envio.
+    item.tentativas += 1;
     console.warn('E-mail não configurado. Não enviado:', texto(item));
+    if (item.tentativas < MAX_TENTATIVAS_ENVIO) estado.pendentes.push(item);
     falhou = true;
     continue;
   }

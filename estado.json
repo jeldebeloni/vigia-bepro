@@ -11,9 +11,9 @@
   "bomDia": "2026-11-24",
   "backupMac": {
     "monitoradoDesde": 1795106709604,
-    "ultimoEstado": "ok",
+    "ultimoEstado": "error",
     "visto": true,
-    "ultimoSinal": "2026-12-15T01:01:20.864Z",
-    "ultimoCompleto": "2026-12-15T01:01:20.864Z"
+    "ultimoSinal": "2026-12-15T14:02:31.913Z",
+    "ultimoCompleto": "2026-12-15T10:01:11.288Z"
   }
 }

@@ -54,6 +54,14 @@
     "vercel": "belonistore-atendimento"
   },
   {
+    "id": "whatsapp-6324",
+    "nome": "WhatsApp da loja física (robô e Chatwoot)",
+    "url": "https://belonistore-atendente.vercel.app/api/saude",
+    "contem": "Atendimento OK",
+    "timeoutSeg": 45,
+    "fornecedor": "vercel"
+  },
+  {
     "id": "compras",
     "nome": "BeloniStore Compras",
     "url": "https://compras.belonistore.com.br/",

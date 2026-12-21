@@ -7,10 +7,7 @@
       "ok": true
     },
     "atendimento": {
-      "ok": false,
-      "desde": 1797811513530,
-      "motivo": "não foi possível conectar",
-      "avisadoEm": 1797811513530
+      "ok": true
     }
   },
   "pendentes": [],

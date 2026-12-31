@@ -10,10 +10,7 @@
       "ok": true
     },
     "whatsapp-6324": {
-      "ok": false,
-      "desde": 1798722013501,
-      "motivo": "abriu, mas com conteúdo diferente do esperado",
-      "avisadoEm": 1798722013501
+      "ok": true
     }
   },
   "pendentes": [],
